@@ -1,0 +1,13 @@
+{
+  "masterAddress": "0xYOUR_WALLET_ADDRESS",
+  "subAccountAddress": "0xYOUR_SUBACCOUNT_ADDRESS",
+  "subAccountName": "My Bot",
+  "apiUrl": "https://api.hyperliquid.xyz/info",
+  "telegram": {
+    "enabled": false,
+    "botToken": "",
+    "chatId": "",
+    "notifyOpen": true,
+    "notifyClose": true
+  }
+}

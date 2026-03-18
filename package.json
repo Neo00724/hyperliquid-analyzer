@@ -1,0 +1,14 @@
+{
+  "name": "hyperliquid-analyzer",
+  "version": "1.0.0",
+  "description": "Analyseur de trading HyperLiquid avec prédictions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "csv-parse": "^5.5.0"
+  }
+}
