@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - HyperLiquid Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #21262d;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-green: #3fb950;
+            --accent-red: #f85149;
+            --accent-blue: #58a6ff;
+            --accent-purple: #a371f7;
+            --accent-orange: #d29922;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .nav-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: monospace;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .form-group .hint {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4a9eff;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(63, 185, 80, 0.15);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .alert-error {
+            background: rgba(248, 81, 73, 0.15);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .subaccounts-list {
+            margin-top: 15px;
+        }
+
+        .subaccount-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .subaccount-item:hover {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .subaccount-item.selected {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .subaccount-name {
+            font-weight: 600;
+        }
+
+        .subaccount-address {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .current-config {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .current-config h3 {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .config-item:last-child {
+            border-bottom: none;
+        }
+
+        .config-label {
+            color: var(--text-secondary);
+        }
+
+        .config-value {
+            font-family: monospace;
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Paramètres</h1>
+            <p>Configuration du compte HyperLiquid à analyser</p>
+            <div class="nav-links" style="margin-top: 15px; display: flex; gap: 15px; justify-content: center;">
+                <a href="index.html" class="nav-btn">📊 Dashboard</a>
+                <a href="trades.html" class="nav-btn">📋 Trades</a>
+                <a href="settings.html" class="nav-btn active">⚙️ Paramètres</a>
+            </div>
+        </header>
+
+        <div id="alert" class="alert"></div>
+
+        <div class="section">
+            <h2 class="section-title">📊 Configuration Actuelle</h2>
+            <div class="current-config" id="currentConfig">
+                <div class="loading">
+                    <span class="loading-spinner"></span>
+                    Chargement...
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔧 Modifier la Configuration</h2>
+            
+            <div class="form-group">
+                <label for="masterAddress">Adresse du Compte Principal (Master)</label>
+                <input type="text" id="masterAddress" placeholder="0x...">
+                <p class="hint">L'adresse principale de votre portefeuille HyperLiquid</p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" id="loadSubaccounts">
+                    🔍 Charger les sous-comptes
+                </button>
+            </div>
+
+            <div id="subaccountsList" class="subaccounts-list"></div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="subAccountAddress">Adresse du Sous-compte à Analyser</label>
+                <input type="text" id="subAccountAddress" placeholder="0x...">
+            </div>
+
+            <div class="form-group">
+                <label for="subAccountName">Nom du Sous-compte</label>
+                <input type="text" id="subAccountName" placeholder="Ex: Passivbot, Trading Bot...">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="saveConfig">
+                    💾 Sauvegarder
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Telegram -->
+        <div class="section">
+            <h2 class="section-title">📱 Notifications Telegram</h2>
+            
+            <div class="current-config" id="telegramStatus">
+                <div class="config-item">
+                    <span class="config-label">Statut</span>
+                    <span class="config-value" id="telegramStatusValue">Chargement...</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="telegramEnabled" style="width: 18px; height: 18px;">
+                    <span>Activer les notifications Telegram</span>
+                </label>
+            </div>
+
+            <div id="telegramConfig" style="display: none;">
+                <div class="form-group">
+                    <label for="botToken">Token du Bot</label>
+                    <input type="password" id="botToken" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz">
+                    <p class="hint">Créez un bot via <a href="https://t.me/BotFather" target="_blank" style="color: var(--accent-blue);">@BotFather</a> sur Telegram</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="chatId">Chat ID</label>
+                    <input type="text" id="chatId" placeholder="123456789">
+                    <p class="hint">Votre ID utilisateur ou groupe. Utilisez <a href="https://t.me/userinfobot" target="_blank" style="color: var(--accent-blue);">@userinfobot</a> pour l'obtenir</p>
+                </div>
+
+                <div class="form-group">
+                    <label style="color: var(--text-secondary); margin-bottom: 12px; display: block;">Types de notifications</label>
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 8px;">
+                        <input type="checkbox" id="notifyOpen" checked style="width: 16px; height: 16px;">
+                        <span>🟢 Ouverture de positions</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="notifyClose" checked style="width: 16px; height: 16px;">
+                        <span>🔴 Fermeture de positions (avec PnL)</span>
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="testTelegram">
+                        🧪 Tester
+                    </button>
+                    <button class="btn btn-primary" id="saveTelegram">
+                        💾 Sauvegarder Telegram
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentConfig = {};
+
+        // Charger la configuration actuelle
+        async function loadCurrentConfig() {
+            try {
+                const response = await fetch('/api/config');
+                currentConfig = await response.json();
+                
+                document.getElementById('masterAddress').value = currentConfig.masterAddress || '';
+                document.getElementById('subAccountAddress').value = currentConfig.subAccountAddress || '';
+                document.getElementById('subAccountName').value = currentConfig.subAccountName || '';
+                
+                renderCurrentConfig();
+                return currentConfig;
+            } catch (error) {
+                showAlert('Erreur lors du chargement de la configuration', 'error');
+                return null;
+            }
+        }
+
+        function renderCurrentConfig() {
+            const shortMaster = currentConfig.masterAddress 
+                ? `${currentConfig.masterAddress.slice(0, 10)}...${currentConfig.masterAddress.slice(-8)}`
+                : '-';
+            const shortSub = currentConfig.subAccountAddress 
+                ? `${currentConfig.subAccountAddress.slice(0, 10)}...${currentConfig.subAccountAddress.slice(-8)}`
+                : '-';
+            
+            document.getElementById('currentConfig').innerHTML = `
+                <div class="config-item">
+                    <span class="config-label">Compte Principal</span>
+                    <span class="config-value">${shortMaster}</span>
+                </div>
+                <div class="config-item">
+                    <span class="config-label">Sous-compte</span>
+                    <span class="config-value">${currentConfig.subAccountName || '-'}</span>
+                </div>
+                <div class="config-item">
+                    <span class="config-label">Adresse Sous-compte</span>
+                    <span class="config-value">${shortSub}</span>
+                </div>
+            `;
+        }
+
+        // Charger les sous-comptes
+        async function loadSubaccounts() {
+            const masterAddress = document.getElementById('masterAddress').value.trim();
+            
+            if (!masterAddress) {
+                showAlert('Veuillez entrer l\'adresse du compte principal', 'error');
+                return;
+            }
+
+            const listEl = document.getElementById('subaccountsList');
+            listEl.innerHTML = '<div class="loading"><span class="loading-spinner"></span>Recherche des sous-comptes...</div>';
+
+            try {
+                const response = await fetch(`/api/subaccounts/${masterAddress}`);
+                const subaccounts = await response.json();
+
+                if (!subaccounts || subaccounts.length === 0) {
+                    listEl.innerHTML = '<p style="color: var(--text-secondary); padding: 10px;">Aucun sous-compte trouvé pour cette adresse.</p>';
+                    return;
+                }
+
+                listEl.innerHTML = '<p style="color: var(--text-secondary); margin-bottom: 10px;">Cliquez sur un sous-compte pour le sélectionner :</p>';
+                
+                subaccounts.forEach(sub => {
+                    const div = document.createElement('div');
+                    div.className = 'subaccount-item';
+                    div.innerHTML = `
+                        <div>
+                            <div class="subaccount-name">${sub.name}</div>
+                            <div class="subaccount-address">${sub.subAccountUser}</div>
+                        </div>
+                        <span style="color: var(--accent-blue);">Sélectionner →</span>
+                    `;
+                    div.onclick = () => selectSubaccount(sub, div);
+                    listEl.appendChild(div);
+                });
+            } catch (error) {
+                listEl.innerHTML = `<p style="color: var(--accent-red);">Erreur: ${error.message}</p>`;
+            }
+        }
+
+        function selectSubaccount(sub, element) {
+            // Retirer la sélection précédente
+            document.querySelectorAll('.subaccount-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Remplir les champs
+            document.getElementById('subAccountAddress').value = sub.subAccountUser;
+            document.getElementById('subAccountName').value = sub.name;
+        }
+
+        // Sauvegarder la configuration
+        async function saveConfiguration() {
+            const masterAddress = document.getElementById('masterAddress').value.trim();
+            const subAccountAddress = document.getElementById('subAccountAddress').value.trim();
+            const subAccountName = document.getElementById('subAccountName').value.trim();
+
+            if (!masterAddress || !subAccountAddress) {
+                showAlert('Les adresses du compte principal et du sous-compte sont requises', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('saveConfig');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Sauvegarde...';
+
+            try {
+                const response = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ masterAddress, subAccountAddress, subAccountName })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentConfig = result.config;
+                    renderCurrentConfig();
+                    showAlert('Configuration sauvegardée avec succès ! Redirection...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    showAlert(result.error || 'Erreur lors de la sauvegarde', 'error');
+                }
+            } catch (error) {
+                showAlert('Erreur: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '💾 Sauvegarder';
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertEl = document.getElementById('alert');
+            alertEl.className = `alert alert-${type}`;
+            alertEl.textContent = message;
+            alertEl.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertEl.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // === TELEGRAM ===
+        
+        async function loadTelegramStatus() {
+            try {
+                const response = await fetch('/api/telegram/status');
+                const status = await response.json();
+                
+                document.getElementById('telegramEnabled').checked = status.enabled;
+                document.getElementById('notifyOpen').checked = status.notifyOpen;
+                document.getElementById('notifyClose').checked = status.notifyClose;
+                
+                toggleTelegramConfig();
+                updateTelegramStatusDisplay(status);
+                
+                // Charger les valeurs sauvegardées
+                if (currentConfig.telegram) {
+                    document.getElementById('chatId').value = currentConfig.telegram.chatId || '';
+                }
+            } catch (error) {
+                console.error('Erreur chargement statut Telegram:', error);
+            }
+        }
+        
+        function updateTelegramStatusDisplay(status) {
+            const statusEl = document.getElementById('telegramStatusValue');
+            if (status.enabled && status.monitoring) {
+                statusEl.innerHTML = '<span style="color: var(--accent-green);">✅ Actif - Monitoring en cours</span>';
+            } else if (status.enabled) {
+                statusEl.innerHTML = '<span style="color: var(--accent-orange);">⚠️ Configuré mais non actif</span>';
+            } else {
+                statusEl.innerHTML = '<span style="color: var(--text-secondary);">❌ Désactivé</span>';
+            }
+        }
+        
+        function toggleTelegramConfig() {
+            const enabled = document.getElementById('telegramEnabled').checked;
+            document.getElementById('telegramConfig').style.display = enabled ? 'block' : 'none';
+        }
+        
+        async function testTelegram() {
+            const botToken = document.getElementById('botToken').value.trim();
+            const chatId = document.getElementById('chatId').value.trim();
+            
+            if (!botToken || !chatId) {
+                showAlert('Veuillez remplir le token du bot et le chat ID', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('testTelegram');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Envoi...';
+            
+            try {
+                const response = await fetch('/api/telegram/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ botToken, chatId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('✅ Notification de test envoyée ! Vérifiez Telegram.', 'success');
+                } else {
+                    showAlert('❌ ' + (result.error || 'Échec du test'), 'error');
+                }
+            } catch (error) {
+                showAlert('Erreur: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🧪 Tester';
+            }
+        }
+        
+        async function saveTelegramConfig() {
+            const enabled = document.getElementById('telegramEnabled').checked;
+            const botToken = document.getElementById('botToken').value.trim();
+            const chatId = document.getElementById('chatId').value.trim();
+            const notifyOpen = document.getElementById('notifyOpen').checked;
+            const notifyClose = document.getElementById('notifyClose').checked;
+            
+            if (enabled && (!botToken || !chatId)) {
+                showAlert('Veuillez remplir le token du bot et le chat ID', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('saveTelegram');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Sauvegarde...';
+            
+            try {
+                const response = await fetch('/api/telegram/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enabled, botToken, chatId, notifyOpen, notifyClose })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('✅ Configuration Telegram sauvegardée !', 'success');
+                    // Recharger le statut
+                    const statusRes = await fetch('/api/telegram/status');
+                    const status = await statusRes.json();
+                    updateTelegramStatusDisplay(status);
+                } else {
+                    showAlert('❌ ' + (result.error || 'Erreur'), 'error');
+                }
+            } catch (error) {
+                showAlert('Erreur: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '💾 Sauvegarder Telegram';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('loadSubaccounts').onclick = loadSubaccounts;
+        document.getElementById('saveConfig').onclick = saveConfiguration;
+        document.getElementById('telegramEnabled').onchange = toggleTelegramConfig;
+        document.getElementById('testTelegram').onclick = testTelegram;
+        document.getElementById('saveTelegram').onclick = saveTelegramConfig;
+
+        // Charger la config au démarrage
+        loadCurrentConfig().then(() => {
+            loadTelegramStatus();
+        });
+    </script>
+</body>
+</html>
