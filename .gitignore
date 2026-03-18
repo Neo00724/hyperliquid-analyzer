@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Configuration (contient des tokens sensibles)
+config.json
+
+# Cache
+notified_trades.json
+
+# Logs
+logs/
+*.log
+
+# Python virtual environment
+.venv/
+__pycache__/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Old files
+*.csv
+*.png
+*.py
